@@ -99,6 +99,87 @@ import{a as e}from"./math-BeznQeaw.js";var t=[`tide`,`ember`],n=e=>e===`tide`?`e
   c("E","Mycelium",57,12,.29,.19,"Threads erupt below your target, dealing magic damage and slowing enemies by 49% for 1.9 seconds.",zone(655,154,.39,u(77,34,.5),slow(.49,1.9))),
   c("R","After rain",109,94,.63,.3,"Restore health in a wide circle around you. Clears roots and slows from everyone healed.",{...circle(0,433,u(225,114,.76)),heal:true},lock)
  ]);
+ // Third flight
+ add("arlo","top","vesk","#ffc354","Clocksmith",
+ "Time your blows to the life of your shield. Close the gap just before the casing breaks.",
+ [15,655,351,65,35,30,.65,120,152],[
+  c("Q","Ratchet",39,5.9,.2,.18,"Swing a brass arc. While shielded, deal 32% more damage.",{...circle(122,165,d(83,38,.92)),guardBonus:.32}),
+  c("W","Mainspring",58,13,0,0,"Wind a shield for 2.4 seconds. Release a burst of cogs when it ends.",shield(71,32,.08,2.4,{burst:{radius:185,damage:u(56,28,.26)}}),instant),
+  c("E","Overwind",49,11,0,0,"Spring over a ledge and stun nearby enemies for 0.44 seconds.",vault(362,.33,24,126,d(57,29,.54),129,.44)),
+  c("R","Strike twelve",90,84,.59,.3,"Brace, then stun enemies around you for 1.1 seconds. Deals up to 30% more damage against wounded targets.",{...circle(0,246,d(237,135,1.03),1.1),missing:.3},brace)
+ ]);
+ add("nera","top","orro","#a9deec","Glacier ram",
+ "Bunch rivals together, charge through the snow and pin stragglers under the ice.",
+ [16,651,369,60,34,34,.632,137,150],[
+  c("Q","Rime trail",42,6.4,.23,.17,"A ridge of ice cuts through the lane. Hitting a Pilot takes 2 seconds off Ramble.",bolt(585,79,1570,u(82,39,.6),true,{refund:"E",seconds:2})),
+  c("W","Crevasse",59,12,.23,.19,"Snow collapses inward, pulling enemies a third of the way in and slowing them by 30% for 2 seconds.",zone(526,153,.48,u(66,34,.48),{draw:.34,...slow(.3,2)})),
+  c("E","Ramble",50,12.8,0,0,"Bound up a ridge and stun enemies on landing for 0.45 seconds.",vault(303,.39,24,112,u(58,29,.43),127,.45)),
+  c("R","Permafrost",95,81,.52,.29,"Brace and shatter the ice ahead. Stuns for 0.8 seconds and deals 28% more damage to slowed targets.",{...circle(133,225,u(221,127,.86),.8),slowBonus:.28},brace)
+ ]);
+ add("lyra","mid","vela","#de99ff","Glass musician",
+ "Play a low note to slow a group. Catch them with a second note before the echo fades.",
+ [11,535,450,54,24,30,.67,238,155],[
+  c("Q","Resonance",42,5.7,.18,.16,"A clear note passes through enemies and deals 24% more damage to slowed targets.",bolt(803,59,1600,u(77,36,.56),true,{slowBonus:.24})),
+  c("W","Undertone",56,10.6,.24,.15,"A low chord slows enemies by 38% for 2.2 seconds.",zone(688,161,.36,u(71,35,.51),slow(.38,2.2))),
+  c("E","Glissando",53,14,0,0,"Glide over a wall, stunning nearby enemies for 0.4 seconds on landing.",vault(311,.35,22,125,u(51,24,.39),114,.4)),
+  c("R","Standing wave",102,81,.57,0,"Hold a chord for six pulses. Each pulse deals 20% more damage to slowed targets.",{...beam(1075,178,.9,6,u(260,150,1)),slowBonus:.2},lock)
+ ]);
+ add("elio","mid","rook","#ffae61","Sun keeper",
+ "Light up the brush. Line up a distant shot or bring down a burst of daylight on a trapped foe.",
+ [11,533,446,54,25,30,.66,235,155],[
+  c("Q","First ray",45,6.2,.24,.17,"Lance through the lane, revealing Pilots for 2.5 seconds. Gains up to 22% damage over 800 units.",bolt(883,57,1690,u(75,36,.54),true,{reveal:2.5,travel:.22})),
+  c("W","Long shadow",61,11.8,.23,.18,"Pin enemy Pilots to their shadows for 1.1 seconds after a delay.",zone(690,140,.55,u(68,32,.5),{root:1.1})),
+  c("E","Sunspot",47,13,0,0,"Skip a gap. Your next attack within 4 seconds deals extra magic damage.",vault(275,.26,14,92,u(55,26,.43))),
+  c("R","High noon",102,85,.51,.25,"Call down a column of light. It deals 22% more damage beyond 750 units.",zone(1200,192,.55,u(268,143,1.02),{far:.22}),lock)
+ ]);
+ add("kest","jungle","kiri","#a9ed75","Hill hare",
+ "Stalk the edges of the brush. Tag a rival to keep them in sight as you cross a wall.",
+ [12,601,364,66,31,30,.753,126,174],[
+  c("Q","Trail marker",36,5,.16,.14,"Mark the first enemy. Reveal Pilots for 3 seconds and slow the target by 33% for 1.6 seconds.",bolt(740,67,1550,d(101,44,.96),false,{reveal:3,...slow(.33,1.6)})),
+  c("W","Tailwind",46,12,0,0,"Raise a shield for 2.2 seconds and move 31% faster while it lasts.",shield(77,28,.045,2.2,{haste:.31}),instant),
+  c("E","Switch trail",43,10,0,0,"Hop a low wall. Your next attack within 4 seconds deals bonus damage.",vault(362,.275,17,131,d(60,29,.6))),
+  c("R","Jackknife",82,68,0,0,"Leap into a group and stun for 0.83 seconds. Slowed enemies take 25% more damage.",{...vault(505,.42,44,195,d(225,133,1.1),182,.83),slowBonus:.25})
+ ]);
+ add("zuri","jungle","nix","#c78aff","Dusk lynx",
+ "Strike from cover. Hold your shield for the final sweep or spend it to chase.",
+ [12,581,355,64,30,30,.728,108,168],[
+  c("Q","Velvet paw",37,5.1,.16,.16,"A quick sweep ahead. Deals up to 32% more damage as enemies lose health.",{...circle(118,138,d(84,37,.82)),missing:.32}),
+  c("W","Prowl",46,12,0,0,"Gain a shield for 2.6 seconds. Move 25% faster while it lasts.",shield(73,28,.049,2.6,{haste:.25}),instant),
+  c("E","Ambush",48,11,0,0,"Pounce across a wall. Stun for 0.6 seconds on landing.",vault(377,.3,24,137,d(65,31,.61),116,.6)),
+  c("R","Night chorus",85,73,.34,0,"Rake the ground three times in a wide line. While shielded, each hit deals 27% more damage.",{...beam(429,178,.39,3,d(222,126,1.13)),guardBonus:.27},lock)
+ ]);
+ add("coda","carry","pip","#ff9265","Street drummer",
+ "Break up a formation with a rolling beat. Land a hit to bring the next drumroll closer.",
+ [12,546,387,63,25,27,.759,317,152],[
+  c("Q","Backbeat",40,5.7,.17,.16,"Hit the first enemy with a sharp beat. Hitting a Pilot takes 3 seconds off Drumroll.",bolt(786,62,1610,d(94,43,.91),false,{refund:"W",seconds:3})),
+  c("W","Drumroll",53,12,.21,.17,"A rolling beat erupts after a delay, rooting enemy Pilots for 0.8 seconds.",zone(673,142,.5,u(67,34,.46),{root:.8})),
+  c("E","Kick turn",45,13,0,0,"Bounce across a gap. Your next attack within 4 seconds hits harder.",vault(266,.29,17,76,d(52,24,.52))),
+  c("R","Downbeat",90,78,.39,.22,"Drop a heavy beat on a distant crowd. Deals up to 36% extra damage to wounded enemies.",zone(1037,219,.5,d(240,139,1.14),{missing:.36}),lock)
+ ]);
+ add("wynn","carry","rook","#8bd9ff","Gale falconer",
+ "Watch from the back line. Catch a rival in a crosswind to keep them under your sights.",
+ [10,532,386,63,24,27,.748,328,153],[
+  c("Q","Pinion",44,6.3,.29,.21,"Pierce a line of enemies, rooting slowed Pilots for 0.7 seconds.",bolt(913,55,1750,d(76,36,.85),true,{freeze:.7})),
+  c("W","Crosswind",52,11,.21,.15,"A gust sweeps a circle, slowing by 32% for 1.8 seconds.",zone(754,172,.38,u(57,28,.38),slow(.32,1.8))),
+  c("E","Slipstream",47,14,0,0,"Ride the wind over a ledge. Enhance your next attack within 4 seconds.",vault(278,.29,18,91,d(44,23,.45))),
+  c("R","Sky hunt",99,80,.88,0,"Send two waves down a long path. Slowed enemies take 26% extra damage.",{...beam(1800,114,.39,2,d(257,141,1.23)),slowBonus:.26},lock)
+ ]);
+ add("paz","support","ossa","#bdef86","Tea steward",
+ "Carry a kettle to the front. Pour for your allies and keep rivals away from the table.",
+ [17,649,389,59,35,34,.621,120,147],[
+  c("Q","Steam cloud",43,7,.26,.19,"Steam drifts through enemies, slowing by 31% for 1.45 seconds.",bolt(477,92,1230,u(72,34,.46),true,slow(.31,1.45))),
+  c("W","Second steep",66,13.6,0,0,"Shield yourself for 2.6 seconds. Heal nearby allies for 75–183 health and yourself for 80% of that.",shield(61,25,.061,2.6,{mend:l(75,27),reach:247}),instant),
+  c("E","Short pour",50,12,0,0,"Slide forward, stunning nearby enemies for 0.55 seconds.",vault(311,.34,4,0,d(54,27,.51),130,.55)),
+  c("R","Rolling boil",92,87,.65,.29,"Brace, then stun enemies ahead for 1.12 seconds. Deals 30% more damage to slowed enemies.",{...circle(104,246,u(177,103,.68),1.12),slowBonus:.3},brace)
+ ]);
+ add("tess","support","luma","#fff078","Firefly guide",
+ "Light a path through the dark. Catch a rival in the lantern glow to escape with your team.",
+ [11,552,470,54,27,31,.66,261,155],[
+  c("Q","Beacon bug",39,6.2,.17,.16,"A firefly strikes the first enemy, revealing Pilots for 3 seconds and slowing by 25% for 1.4 seconds.",bolt(797,66,1430,u(78,38,.55),false,{reveal:3,...slow(.25,1.4)})),
+  c("W","Lantern light",65,11.1,.27,.18,"After a delay, heal allies in a circle. You receive 80% of the heal.",zone(728,165,.32,u(106,40,.49),{heal:true,linger:.61})),
+  c("E","Glow net",60,12.8,.25,.18,"A web of light tightens after a delay, rooting enemy Pilots for 1.05 seconds.",zone(671,153,.46,u(65,31,.46),{root:1.05})),
+  c("R","Star swarm",109,96,.62,.3,"Gather fireflies to heal nearby allies and clear roots and slows.",{...circle(0,464,u(210,110,.74)),heal:true},lock)
+ ]);
 }
 
 

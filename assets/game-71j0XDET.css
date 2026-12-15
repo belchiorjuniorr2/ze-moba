@@ -34,3 +34,11 @@
 .zt-match i:last-of-type{color:#ffca82}
 .zt-match:after{box-shadow:inset 0 1px 1px #8ddfe83d}
 .z-gold,.z-browse{border-color:#d4b16a}
+
+/* Keep the full cast visible in the desktop pause sheet. */
+@media (min-width: 860px) and (min-height: 565px) {
+  .z-gallery .z-roster{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px 5px;margin:11px 3px 12px;max-height:39vh}
+  .z-gallery .z-roster button{min-width:0;padding:3px 0 4px;gap:3px}
+  .z-gallery .z-roster .z-medal{height:auto;aspect-ratio:1;width:min(100%,clamp(40px,8.4vh,66px))}
+  .z-gallery .z-roster strong{font-size:clamp(13px,1.92vh,17px)}
+}
