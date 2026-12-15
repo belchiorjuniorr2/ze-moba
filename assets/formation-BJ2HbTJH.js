@@ -180,6 +180,398 @@ import{a as e}from"./math-BeznQeaw.js";var t=[`tide`,`ember`],n=e=>e===`tide`?`e
   c("E","Glow net",60,12.8,.25,.18,"A web of light tightens after a delay, rooting enemy Pilots for 1.05 seconds.",zone(671,153,.46,u(65,31,.46),{root:1.05})),
   c("R","Star swarm",109,96,.62,.3,"Gather fireflies to heal nearby allies and clear roots and slows.",{...circle(0,464,u(210,110,.74)),heal:true},lock)
  ]);
+
+ // The touring roster. Each score specifies reach, a hit perk, utility,
+ // traversal and finisher independently of the skeleton chosen for animation.
+ const cast=[
+  ["Mako","Breakwater captain","shark 198 anchor","asbjf","Keel cut/Dry dock/Surf crash/Rogue wave","Breakwater Club/Blue Marlin","Salt coast","#6ecef7","Take the wave head-on. Slow the front line with Keel cut, then leap behind it and stun the rear."],
+  ["Della","Pearl diver","bun 168 shell","pwplo","Pearl line/Riptide/Free dive/Black oyster","Sea Glass/Pearl Room","Salt coast","#6ef7dc","Drag a crowd into your wake. A well-aimed Pearl line brings the next pull closer."],
+  ["Olan","Lighthouse keeper","beard 34 sun","prsrb","Lamp wick/Fog bank/Short watch/First light","Sun Deck/Beacon Theatre","Salt coast","#f7bc6e","Sweep the fog with Lamp wick. Train the lighthouse beam on anything the light reveals."],
+  ["Cilla","Reef sculptor","coral 326 coral","zxswt","Reef bloom/Coquina/Anemone/Living reef","Pink Lagoon/Coral Revue","Salt coast","#f76ebc","Shape the reef around their feet. Your first blast hits harder if the current has slowed them."],
+  ["Corvin","Osprey courier","hawk 211 wing","sedvj","Fish hook/Salt wind/Slip dive/Catch of the day","Floatplane/Peregrine Club","Salt coast","#6eb0f7","Fly the short route over a wall. Hit a Pilot with Fish hook to cut time off the return trip."],
+  ["Veya","Harbor ghost","veil 180 moon","ambjx","Keening/Sea mist/Drowned step/Last ferry","After Hours/Phantom Suite","Salt coast","#6ef7f7","Haunt the docks from behind a shield. Both your sweep and your last strike punish low health."],
+  ["Joelle","Tide cartographer","cap 24 compass","strvz","Sounding/Chart table/Port tack/Beyond the shoal","Marina Map/Silk Atlas","Salt coast","#f7a56e","Measure the distance before firing. Pin a target, vault away, then let Sounding travel."],
+  ["Nomi","Flying fish","fin 188 fin","pfslb","Fin blade/High spray/Glide path/Sea horizon","Wave Runner/Lagoon Lights","Salt coast","#6ee5f7","Skim over the water to slow a crowd. Thread Fin blade through them before they recover."],
+  ["Balto","Island porter","bear 39 barrel","asmdo","Dockside shove/Full barrel/Cargo slide/All ashore","Pool Porter/Velvet Rope","Salt coast","#f7c76e","Put yourself between the enemy and your crew. Full barrel shares a heal while you hold the line."],
+  ["Ione","Tidal astronomer","sweep 248 star","pwhsh","Moonrise/Tide table/Neap tide/Celestial sea","Astral Spa/Midnight Tide","Salt coast","#806ef7","Read the tide from the back row. Heal first, then line up a shot through several Pilots."],
+  ["Fennel","Switch operator","ram 12 mallet","abbdj","Ballast/Signal box/Rail slide/Track change","Rail Excursion/Express Line","Alpine railway","#f7896e","The switch closes fast. Slide into the gap, swing while shielded and leap out of danger."],
+  ["Maud","Summit shepherd","wool 202 bell","asplf","Shear/Shepherd’s call/Flock jump/White valley","Cloud Lodge/High Society","Alpine railway","#6ec5f7","Herd stragglers into a tight group. Land just ahead of them to cut off their escape."],
+  ["Silvio","Brass conductor","cap 45 wheel","pervb","Hole punch/Red signal/Transfer/Through service","Grand Terminal/Royal Coach","Alpine railway","#f7d56e","Set the tempo with Red signal. Each Pilot you hit with Hole punch brings your next vault closer."],
+  ["Yuki","Snow calligrapher","braid 211 scroll","pfswz","Fine brush/Snow ink/Silent script/Final stroke","Ice Bath/Frost Script","Alpine railway","#6eb0f7","Draw a slow stroke across the snow, then trace it again with Fine brush to pin Pilots in place."],
+  ["Orin","Pine marten","marten 22 axe","pmblx","Bark chip/Hideaway/Needle drop/Pinefall","Trail Picnic/Amber Club","Alpine railway","#f7a06e","Leap from the pines to slow your quarry. Save both finishing strikes for wounded targets."],
+  ["Tilda","Cable mechanic","braid 347 gear","awdjf","Wire snip/Tension/Hook turn/Runaway car","Zipline Crew/Skyroom","Alpine railway","#f76e8b","Chase a broken line at speed. Strike with Wire snip while your haste shield is on cooldown."],
+  ["Bex","Cliff surveyor","goggle 50 prism","pspvb","Survey pin/Plumb line/Ridge walk/True bearing","Scenic Route/Geometric Cut","Alpine railway","#f7e06e","Sight along a cliff edge. Pull rivals together, then fire a single shot through the group."],
+  ["Halden","Ice angler","beard 190 fish","stalt","Cold lure/Thin ice/Tackle box/Deep winter","Lake Pass/Lucky Catch","Alpine railway","#6ee0f7","Fish from the far bank. Catch a Pilot in Thin ice and let your line run as far as it can."],
+  ["Edda","Bell ringer","hood 252 bell","pwmdf","Chapel note/Evening peal/Low chime/Great toll","Wake Up Call/Cathedral Gold","Alpine railway","#896ef7","Ring in a rescue. Use Evening peal, strike through the attackers and bring your next heal forward."],
+  ["Juna","Mountain medic","hare 4 cross","swhwa","Red flare/Field kit/Rescue net/Head count","First Aid/Silver Cross","Alpine railway","#f7776e","Race the avalanche. Hold enemies in place while you close in for a quick group cleanse."],
+  ["Russo","Cider maker","boar 27 mallet","awblo","Crabapple/Hard press/Barrel drop/Orchard crush","Apple Bar/Copper Still","Orchard","#f7ac6e","Build up pressure, then leap into a crowd just before your shield bursts."],
+  ["Alba","Pear gardener","blossom 92 fruit","pspjj","Pear slice/Espalier/Windfall/Heavy bough","Pear Parasol/Orchard Gold","Orchard","#aef76e","Bend a line of enemies inward. Stagger your two landings to keep the group off balance."],
+  ["Indra","Weather reader","waves 225 storm","pxswb","Rain needle/Drizzle/Thunderhead/Cloud break","Rain Spa/Storm Glass","Aerodrome","#6e90f7","Wait for the air to turn heavy. Rain needle deals extra damage to anyone caught in your slow."],
+  ["Harlow","Honey broker","curls 46 honey","zrswb","Wax seal/Thick honey/Comb wall/Golden path","Honeycomb/Bee Grand","Orchard","#f7d76e","Mark a rival with Wax seal. Keep them in sight long enough to land the delayed snare."],
+  ["Lark","Barnstormer","hawk 11 fan","ssdlj","Wing clip/Tail spin/Barrel roll/Loop the loop","Parasail/Red Baroness","Aerodrome","#f7876e","Clip the lead runner with a slowing shot, then come in low and leap again to stun."],
+  ["Rin","Foxglove scout","fox 302 flower","ahdvt","Nectar bite/Sly cover/Trail jump/Purple season","Garden Swim/Orchid Act","Orchard","#f76ef3","Glide past a wall and strike a Pilot to recover health. Keep your short beam lined up."],
+  ["Peaches","Apricot picker","wrap 26 fruit","pwsjz","Stone toss/Sticky juice/Branch hop/Basket drop","Fruit Stand/Apricot Royale","Orchard","#f7a96e","Scatter a slow field across the lane. Each Pilot pierced brings the next field closer."],
+  ["Glen","Vine keeper","vine 131 leaf","sfsvb","Stem shot/Vine knot/Grapevine/Straight row","Terrace Green/Vintage Reserve","Orchard","#6ef787","Set the vines before you fire. A slowed Pilot struck by Stem shot takes root."],
+  ["Odo","Badger farmer","badger 13 kettle","aemjo","Loam sweep/Warm broth/Root clump/Turn the soil","Weekend Brunch/Cellar Keeper","Orchard","#f78b6e","Tend the front row. Jump in to stun, heal your neighbours and sweep for a quicker escape."],
+  ["Zinnia","Seed collector","bud 145 seed","phhsh","Seed puff/Seed bed/Bramble ring/Open garden","Garden Party/Bloom Room","Orchard","#6ef7a7","Plant a healing patch under the group. A line of enemy Pilots can refill your own health."],
+  ["Jettie","Hangar foreman","goggle 25 wrench","abdvf","Torque/Work gloves/Quick repair/Full rotation","Runway Crew/Chrome Piston","Aerodrome","#f7a76e","Seal the hangar doors. Slide across the lane and deliver a shielded sweep before the breach."],
+  ["Kara","Test pilot","helmet 196 wing","pwsjo","Airfoil/Jet wash/Touchdown/Pressure drop","Sky Pool/Air Show","Aerodrome","#6ed3f7","Test the brakes on a crowd. Land a stun, slow their retreat and pierce the line to slow them again sooner."],
+  ["Kirra","Stained glass artist","crown 290 prism","ptpvb","Lead line/Rose window/Refraction/Spectrum","Prism Spa/Prismatic Star","Foundry","#e06ef7","Find a long angle through the glass. Pull targets onto one line and fire from a distance."],
+  ["Tobin","Airship designer","sweep 34 wheel","zerlt","Brass wing/Mooring lines/Lift off/Propeller song","Air Yacht/Golden Airship","Aerodrome","#f7bc6e","Set a snare below the airship. Leap clear and land Brass wing to shorten the wait for another jump."],
+  ["Kody","Alloy climber","horn 171 hook","pedvj","Steel thread/Tempered grip/Snap hook/Overhang","Diving Bell/Hard Emerald","Foundry","#6ef7e3","Climb straight over cover. Land an empowered attack and pierce a Pilot to recharge your vault."],
+  ["Orla","Night glider","bat 269 moon","aebvx","Folded wing/Dark canopy/Bank turn/Final descent","Sunset Glide/Night Flight","Aerodrome","#b06ef7","Glide into striking distance, clip a group with Folded wing and save the beam for their retreat."],
+  ["Basil","Lookout","cap 102 scope","ptrvz","Rangefinder/Flares/High ground/Drop zone","Observation Deck/Sky Lounge","Aerodrome","#97f76e","Watch the longest approach. Root a runner and vault backwards to open up a longer shot."],
+  ["Cato","Copper spinner","curls 22 coil","ptrlb","Wound wire/Solder/Spring step/Draw plate","Copper Slide/Live Wire","Foundry","#f7a06e","Spin a line across the lane. Slowing enemies on landing buys time to line up the beam."],
+  ["Garth","Balloon engineer","beard 18 balloon","pmmdo","Clinker/Hot air/Sandbag/Hard landing","Balloon Ride/Big Top","Aerodrome","#f7976e","Keep a crew together through a rough landing. Shield, heal and slide into anyone in pursuit."],
+  ["Neve","Tailwind nurse","bun 174 wing","pehwa","Feather touch/Second wind/Still air/Easy landing","Cobalt Cruise/First Class","Aerodrome","#6ef7ea","Catch a falling ally with a quick cleanse. Shots through Pilots shorten the wait for your snare."],
+  ["Dirk","Iron caster","golem 24 hammer","abblf","Rivet/Furnace door/Casting leap/Molten floor","Steam Room/Heavy Brass","Foundry","#f7a56e","Pour the first blow into your shield. Swing before it cools and leap into the next group."],
+  ["Enid","Porcelain smith","mask 199 mask","zrpdo","Glaze/Slip cast/Kiln step/Crazing","White Clay/Ivory Mask","Foundry","#6eccf7","Mark the fault line with Glaze. Pull enemies together and slide into the fracture."],
+  ["Bijou","Perfumer","blossom 315 vial","zerwb","Bergamot/Jasmine cloud/Heart note/Lasting scent","Rose Water/Scent of Silk","Night market","#f76ed5","Layer two snares like notes in a perfume. A blast under several Pilots restores time on Heart note."],
+  ["Romi","Coal painter","wrap 12 ember","smrlz","Charcoal mark/Black dust/Cinder dance/Burning mural","Charcoal Mask/Black Opal","Foundry","#f7896e","Sketch a boundary with Black dust. Leap across the line and finish a wounded target with Charcoal mark."],
+  ["Kian","Street acrobat","crest 169 staff","swdjf","Balance rod/Safety silk/Handspring/Split jump","Splash Show/Center Ring","Night market","#6ef7de","Carry the speed of your shield into a jump. A clean hit on a Pilot brings the next shield closer."],
+  ["Dax","Chimney sweep","cap 215 brush","asbjx","Bristle fan/Soot cloud/Flue hop/Last ember","Clean Slate/Top Hat Act","Foundry","#6ea7f7","Drop into a cluster just before your shield bursts. Sweep the survivors and finish with Last ember."],
+  ["Yara","Crystal grader","goggle 168 jewel","zmsvt","Stone chip/Fault detection/Close look/Facet storm","Aquamarine/Grand Appraisal","Foundry","#6ef7dc","Wait for a crack to appear. Slow the group and aim your delayed blast at the weakest rival."],
+  ["Anki","Silk weaver","bun 169 spool","pxslb","Silken point/Brocade/Loom step/Long weave","Silk Coverup/Damask Night","Night market","#6ef7de","Catch a runner in silk before threading Silken point through them. Both your field and your landing slow."],
+  ["Bora","Hearth giant","golem 16 ember","asmjo","Coal shovel/Banked heat/Coal scuttle/Roaring hearth","Hot Stones/Grand Hearth","Foundry","#f7926e","Keep the hearth behind you. Your shield heals nearby allies while you jump to block pursuit."],
+  ["Meli","Enamel restorer","bob 216 vase","srhsa","Fine dust/Repair coat/Blue glaze/Good as new","Ceramic Pool/Delft Room","Foundry","#6ea5f7","Find the first crack in a retreat. Mark one Pilot and slow the rest while your allies recover."],
+  ["Hoban","Tea importer","beard 101 kettle","aebdf","Tea brick/Clay pot/Cart push/Steeping time","Mint Ice/Private Blend","Night market","#99f76e","Bring the cargo through. Slide into a crowd, shield the impact and sweep to shorten the trip back."],
+  ["Dara","Spice merchant","wrap 17 pepper","psslj","Peppercorn/Paprika haze/Wok toss/Flash fry","Chili Lime/Scarlet Chef","Night market","#f7956e","Spill spices across the lane. Space out three slows so a chase lasts as long as possible."],
+  ["Mira","Comet finder","pony 345 comet","prsvt","Comet tail/Solar wind/Sling orbit/Returning light","Comet Slide/Star Chaser","Observatory","#f76e90","Spot a comet with Comet tail. Slow its path, vault for a better angle and follow with a stream of light."],
+  ["Tao","Paper lantern maker","knot 7 lantern","phplt","Wick spark/Paper whirl/Lantern lift/Red river","Lantern Swim/Dragon Lights","Night market","#f77e6e","Draw a crowd into the lantern light. A shot through several Pilots restores health for each one."],
+  ["Rigel","Satellite guide","helm 161 satellite","seblj","Orbital key/Gravity shell/Atmospheric skip/Reentry","High Orbit/Orbital Club","Observatory","#6ef7cc","Jump between orbits. Tag a Pilot after landing to cut the wait for your next leap."],
+  ["Nessa","Alley cat","cat 269 fish","ambvt","Quick claw/Velvet coat/Roof skip/Nine lives","Pool Cat/Backstage Pass","Night market","#b06ef7","Keep a way out of the alley. Vault to strike once and catch a wounded rival with your sweep."],
+  ["Koji","Firework dealer","spike 353 rocket","ssrvz","Flash paper/Spinning fuse/Match strike/Peony shell","Sparkler Night/Firecracker","Night market","#f76e7e","Light the slow fuse first. Root a Pilot and drop the last firework where they stand."],
+  ["Blythe","Spectrum analyst","mask 196 prism","sfslt","Photon pin/Phase lock/Phase skip/Visible light","Pool Spectrum/Laser Lounge","Observatory","#6ed3f7","Split the spectrum across a group. Slow them on landing and catch the first Pilot with Photon pin."],
+  ["Bram","Oyster cook","boar 206 pan","pwmjf","Hot pan/Shell broth/Oyster toss/Full house","Raw Bar/Supper Club","Night market","#6ebcf7","Crack a formation with a jump. Heal your crew and pierce the line to refresh your guard sooner."],
+  ["Mara","Fruit vendor","braid 328 citrus","pehsh","Lime wedge/Citrus bowl/Sour patch/Market feast","Fresh Juice/Pink Grapefruit","Night market","#f76eb7","Set up a stall behind the front line. Slow the approach and shoot through the crowd to do it again."],
+  ["Tycho","Planet mover","helmet 219 planet","abbjo","Minor planet/Stratosphere/Gravity well/Orbital fall","Planetarium/Blue Giant","Observatory","#6e9ef7","Put your shield into orbit, jump to the centre and swing before the shell breaks."],
+  ["Ursa","Bear of the north","bear 236 star","aspdf","Polar paw/Great dipper/Star trail/Northern crown","Polar Plunge/North Star","Observatory","#6e77f7","Pull a pack into reach. Slide across its path and time your forward stun to cover a retreat."],
+  ["Sonnet","Opera singer","plume 274 note","pxslt","Overtone/Low register/Soprano leap/Resonant hall","Pool Serenade/Grand Aria","Playhouse","#bc6ef7","Begin on a low note. Both your landing and your field set up a stronger opening shot."],
+  ["Niles","Astrolabe keeper","crown 41 astrolabe","stpwb","Parallax/Alignment/Sidereal knot/Zenith","Sun Dial/Solar Ballroom","Observatory","#f7cc6e","Align the stars at a distance. Draw rivals into one spot, bind them and fire down the line."],
+  ["Kit","Tightrope artist","cat 166 rope","psdvj","Tight wire/Soft shoes/Slingshot/No safety net","High Wire/Trapeze","Playhouse","#6ef7d7","Step off the wire with a slowing shot. Keep your long leap for the moment the crowd gathers."],
+  ["Rhoda","Eclipse dancer","veil 266 moon","ahdjx","Shadow edge/Penumbra/Lunar leap/Totality","Crescent Beach/Moon Palace","Observatory","#a96ef7","Cross the lane under cover of your shield. Recover health up close and finish along a short line."],
+  ["Nico","Juggler","curls 23 ball","swalz","Club toss/Three balls/Backflip/Grand catch","Beach Juggler/Royal Flush","Playhouse","#f7a26e","Keep a Pilot juggling between two delayed blasts. Hit them with Club toss to start the next act sooner."],
+  ["Mae","Spotlight operator","bob 53 lantern","ptsvb","Follow spot/Footlights/Blackout/High beam","Sun Lamp/Golden Spotlight","Playhouse","#f7e76e","Set the spotlight on a distant runner. Slow the approach and vault backwards before firing."],
+  ["Castor","Solar technician","goggle 37 sun","aemdf","Solar brush/Collector plate/Day turn/Solar flare","Sunblock/Casino Sol","Observatory","#f7c36e","Step into the glare for an ally. A sweep through several Pilots speeds up your next slide."],
+  ["Elara","Aurora guide","waves 155 veil","pwhwa","Polar ribbon/Green curtain/Magnetic field/Aurora oval","Northern Spa/Green Mirage","Observatory","#6ef7be","Gather allies under the aurora. Heal early, pierce the enemy line and save the cleanse for roots."],
+  ["Marlo","Stage carpenter","beard 34 hammer","awbjo","Stage hook/False wall/Trapdoor/Set change","Boardwalk/Stage Manager","Playhouse","#f7bc6e","Set the stage for a shield burst. Leap into a crowd and swing to prepare the next one."],
+  ["Vera","Marionettist","mask 342 doll","zsprf","String cut/String pull/Trap knot/Curtain crash","Toy Cabana/Red Curtain","Playhouse","#f76e97","Move a group in two pulls. Slow them between beats and stun the line as it comes together."],
+  ["Zoya","Mirage maker","horn 291 prism","serwz","False ray/Heat shimmer/Sand mirror/Twin suns","Shimmer Pool/Double Vision","Desert caravan","#e36ef7","Pin a Pilot in the mirage, lay a second trap ahead of them and call the sky down."],
+  ["Vale","Shadow puppeteer","hood 231 fan","zmrwb","Silhouette/Screen test/Shadow fold/Lantern show","Shadow Lounge/Sleight of Hand","Playhouse","#6e82f7","Hold the shadow still with one of two snares. Save your blast for a wounded group."],
+  ["Raff","Dune skipper","fox 34 fan","ahblj","Sand bite/Dust coat/Dune run/Drifting hill","Dune Buggy/Sand Fox","Desert caravan","#f7bc6e","Skim a dune and slow everyone on landing. Sweep through Pilots to recover health."],
+  ["Sabine","Sword dancer","ponytail 7 ribbon","ambjf","Half turn/Ribbon guard/Heel turn/Red finale","Ribbon Dive/Velvet Dancer","Playhouse","#f77e6e","Meet a rush with a jump. Let your shield burst, then sweep the wounded front row."],
+  ["Dune","Caravan guide","wrap 25 compass","pesvz","Guide stone/Slip sand/Shortcut/Caravan fall","Desert Tour/Red Route","Desert caravan","#f7a76e","Lead the caravan past danger. Vault away, slow the pursuit and fire back to shorten your next vault."],
+  ["Selma","Star navigator","veil 226 star","stplb","Star bead/Constellation/Star vault/Path by night","Night Sail/Compass Rose","Desert caravan","#6e8ef7","Take a bearing on distant targets. Draw them into your line and let Star bead travel."],
+  ["Wilbur","Prop master","ram 0 mask","armdo","Stage sweep/Spare set/Quick change/House lights","Costume Pool/The Host","Playhouse","#f76e6e","Raise a guard for the cast. Reveal the first rush and slide in to stop it."],
+  ["Flor","Scenic painter","flower 138 brush","shhsh","Paint fleck/Fresh coat/Green wash/Painted garden","Cabana Prints/Emerald Stage","Playhouse","#6ef797","Paint a safe patch behind the fight. Heal your allies there and recover health with a direct hit."],
+  ["Bjorn","Icebreaker","walrus 198 anchor","abbdf","Split floe/Steel hull/Cold front/Ice shelf","Cold Shower/Blue Steel","Harbor ice","#6ecef7","Cut a passage through the ice. Strike while shielded, then slide through the gap and stun."],
+  ["Naima","Oasis keeper","veil 178 water","pwpdo","Spring line/Draw water/Rushing spring/Oasis flood","Oasis Host/Sapphire Well","Desert caravan","#6ef7f3","Defend the spring with a pull. Fire through grouped Pilots and the next tide comes sooner."],
+  ["Fern","Fern diviner","vine 141 scroll","zspwb","Spore ring/Root curl/Fern cage/Unfurl","Fern Terrace/Jade Scroll","Deep forest","#6ef79e","Read the path in the ferns. Draw your targets into a slow patch, root them and fire."],
+  ["Faris","Sundial maker","knot 44 sun","ptrsb","Minute blade/Stolen hour/Shade line/Day arc","Solar Deck/Golden Hour","Desert caravan","#f7d36e","Let the shadow stretch. Snare a target at the far end of the lane to make the most of Minute blade."],
+  ["Fjord","Puffin pilot","puffin 17 fish","ssdjj","Fish spear/Diving coat/Beak dive/Fjord drop","Sea Safari/Tuxedo Club","Harbor ice","#f7956e","Dive once to interrupt a chase. Hold the second landing until the first stun wears off."],
+  ["Yasmin","Scorpion tamer","scorpion 339 thorn","smdvt","Sting/Chitin guard/Tail flick/Poison dance","Palm Shade/Scorpion Queen","Desert caravan","#f76e9e","Keep just beyond reach with a haste shield. Vault in to strike when the target is wounded."],
+  ["Mikko","Snowball artisan","cap 196 snow","strjz","Packed snow/Cold fingers/Drift hop/Giant snowball","Snow Cone/Crystal Dome","Harbor ice","#6ed3f7","Let the snowball gather speed. Root a Pilot at range and aim your final blast under their feet."],
+  ["Dagny","Ice lens grinder","goggle 236 scope","pxsvb","Light needle/Frozen lens/Side slip/Burning ice","Ice Blue/Violet Lens","Harbor ice","#6e77f7","Focus through the ice. Slow a group before your piercing shot and vault to keep your distance."],
+  ["Gunnar","Sled builder","beard 31 hammer","awmdo","Iron runner/Wool blanket/Sled rush/Pileup","Sled Slide/Champagne Run","Harbor ice","#f7b56e","Bring the rescue sled through. Heal your crew before a sweep to bring the next heal closer."],
+  ["Anise","Incense tender","bob 169 incense","prhra","Sweet smoke/Sacred bowl/Smoke loop/Sandalwood","Ginger Spa/Perfume House","Desert caravan","#6ef7de","Draw enemies into a small circle and mark them. Stay close enough to cleanse allies quickly."],
+  ["Otis","Old growth guardian","tree 124 log","asblo","Root strike/Bark coat/Lumber fall/Great oak","Timber Deck/Old Oak","Deep forest","#6ef777","Stand like an old oak. Slow an advance with a sweep and leap across the path of the next wave."],
+  ["Inga","Seal guardian","seal 188 shell","ahpjo","Whisker slap/Whirlpool/Snow bank/Glacial roar","Seal Show/Sea Silk","Harbor ice","#6ee5f7","Bring the strays back to the herd. Draw enemies in and sweep through them to restore health."],
+  ["Ada","Living dictionary","owl 198 book","peplt","Hyphen/Run on/Long pause/Epic verse","Book Club/Quill Society","Library","#6ecef7","Start with a pull. Each Pilot pierced by Hyphen trims time from your next jump."],
+  ["Linn","Skating champion","braid 330 skate","zwsrb","Edge pick/Crystal trace/Spiral hold/Figure eight","Roller Rink/Silver Skate","Harbor ice","#f76eb3","Trace a slow curve on the ice. Pull a group back into the path of your beam."],
+  ["Ash","Lynx climber","cat 196 claw","pwdvj","Catkin/Deep shade/Canopy chase/Wild pounce","Tree House/Blue Velvet","Deep forest","#6ed3f7","Scale a ledge under a haste shield. Strike, then fire through the group to prepare another shield."],
+  ["Ivy","Moss tracker","hood 134 leaf","aeblx","Reed cut/Camouflage/Soft landing/Moss harvest","Leaf Canopy/Malachite","Deep forest","#6ef78e","Find a soft landing in the moss. Sweep to recover your leap sooner and chase down wounded targets."],
+  ["Puck","Acorn courier","squirrel 23 nut","seavz","Acorn toss/Nut shell/Branch swing/Cache spill","Trail Mix/Chestnut Club","Deep forest","#f7a26e","Vault with an acorn in hand. Hit a Pilot after landing and the next delivery comes sooner."],
+  ["Leif","Yew bowyer","antler 167 feather","ptrvt","Yew pin/Green snare/Bent wood/Needle rain","Shade Court/Forest King","Deep forest","#6ef7da","Stretch the yew to its limit. Snare a faraway runner and pierce everyone between you."],
+  ["Hazel","Hollow tree innkeeper","mushroom 32 kettle","ahmjf","Broom sweep/Sweet cider/Hearth hop/Last orders","Guest House/Gold Leaf","Deep forest","#f7b76e","Meet trouble at the door. Your shield heals the guests and a sweep restores your own health."],
+  ["Mallow","Morel tender","mushroom 279 mushroom","swhsh","Morel cap/Healing spores/Ring of moss/Mycelial tide","Mushroom Float/Lilac Club","Deep forest","#c76ef7","Grow a haven behind the group. Heal first, then strike a Pilot to shorten the wait for another patch."],
+  ["Dorian","Index keeper","beard 224 book","aeblo","Endpaper/Hardcover/Book drop/Closed stacks","Reading Room/First Edition","Library","#6e92f7","Keep a finger on the right page. Leap, sweep through the crowd and use the shorter wait to reposition."],
+  ["Elowen","Thorn knight","antler 84 thorn","pepvf","Thorn lance/Binding roots/Leapfrog/Forest gate","Pine Spa/Thorn Crown","Deep forest","#c0f76e","Catch a group in the thorns. Vault into reach and pierce the front row to recover your vault sooner."],
+  ["Otto","Automaton scribe","clock 37 gear","ptsvt","Cog point/Slow hand/Coil step/Pendulum","Brass Key/Timepiece","Clockwork district","#f7c36e","Set the nib at the far end of the lane. Your ink hits harder after a long flight."],
+  ["Keir","Atlas illustrator","cap 39 map","zmsrb","Landmark/Border ink/Scale bar/World line","Tour Guide/Golden Globe","Library","#f7c76e","Mark a slow route across the map. Pull enemies onto it and blast the most wounded group."],
+  ["Penn","Quill thief","hawk 276 feather","smbvj","Ink dart/Oilskin/Margin leap/Blank page","Feather Hat/Inkwell","Library","#c06ef7","Slip over a wall, take one quick strike and save your quill for a wounded Pilot."],
+  ["Eris","Errata hunter","mask 354 pen","asdjx","Red pen/Strike through/Proof leap/Final edit","Proof Reader/Signed Edition","Library","#f76e7b","Strike through the first mistake. Sweep to slow, jump to stun and finish the line with Final edit."],
+  ["Dex","Paper engineer","sweep 180 kite","pwajz","Paper plane/Pop up/Unfold/Paper city","Paper Boat/Dealer’s Cut","Library","#6ef7f7","Fold the lane shut around a delayed stun. Jump in and pierce a crowd to refresh the trap sooner."],
+  ["Wren","Archive scout","owl 21 feather","pfsvt","Flight feather/Quiet zone/Bookmark/Long chapter","Night Reader/Amber Quill","Library","#f79e6e","Slow a line of intruders. Flight feather pins slowed Pilots while you get clear of the shelves."],
+  ["Ludo","Librarian","goggle 37 lantern","pemdo","Date stamp/Reading light/Shelf slide/Quiet please","Study Break/Gold Standard","Library","#f7c36e","Keep the reading room quiet. Slide to interrupt a rush, then pierce the line to get your slide back sooner."],
+  ["Page","Story restorer","braid 292 book","pwhra","Opening line/Spine repair/Paper chain/Happy ending","Travel Journal/Story Hour","Library","#e56ef7","Draw the scattered pages together. A piercing shot after a heal helps you mend the crew again."],
+  ["Koa","Canal builder","otter 170 mallet","awbjf","Mud paddle/Sluice gate/Pier dive/River wall","Water Polo/Reed Palace","River city","#6ef7e0","Meet the flood behind your shield. Jump into a group and sweep while the shield recharges."],
+  ["Beryl","Book binder","bun 355 spool","pspdj","Binding pin/Book glue/Spine rush/Leather bound","Library Cart/Red Leather","Library","#f76e79","Pull the covers together. Slow the line with Binding pin and alternate a slide with a long leap."],
+  ["Nerio","Reed flutist","fin 122 flute","sxswt","Short note/Low tide/Counterpoint/Reed choir","Flute Deck/Venetian Waltz","River city","#6ef772","Play the slow passage first. Short note strikes harder while the note lingers."],
+  ["Sable","Music box engineer","bob 324 note","serlz","Chime pin/Pinned drum/Key change/Music hall","Winding Key/Mechanical Waltz","Clockwork district","#f76ec0","Set a snare, leap away and tag a Pilot to wind your jump back up. Save the last blast for the snare."],
+  ["Vico","Locksmith","rat 210 key","aedvj","Lock pick/Bolt slide/Key turn/Vault door","Cabana Key/Vault Runner","Clockwork district","#6eb2f7","Find the gap in the lock. Vault under a haste shield and sweep the crowd for a faster way out."],
+  ["Voss","Clocktower climber","goggle 25 hook","swbjx","Grapple hook/Belay/Wall spring/Hour hand","Rope Course/High Roller","Clockwork district","#f7a76e","Drop from the clocktower behind a shield. A direct hit on a Pilot brings your next shield closer."],
+  ["Polly","Toy maker","twin 329 doll","ssalz","Jack spring/Winding box/Roll back/Giant toy","Rubber Duck/Penny Arcade","Clockwork district","#f76eb5","Set a toy trap under a slowed group. Keep them there long enough for the second blast."],
+  ["Calder","Telescope maker","helmet 192 scope","prsvb","Narrow lens/Eye relief/Back focus/Focal point","Pool Optics/Blue Ray","Clockwork district","#6edcf7","Find the longest sight line. Reveal hidden movement with Narrow lens and vault to adjust your aim."],
+  ["Ugo","Train clock keeper","clock 37 bell","aemdj","Second bell/Dinner bell/Turnstile/Last train","Breakfast Bell/Midnight Train","Clockwork district","#f7c36e","Keep the train on time. Slide into a rush and sweep through several Pilots to get moving again sooner."],
+  ["Mimi","Pocket watch spirit","mouse 281 clock","phhwa","Tiny tick/Time loan/Minute loop/Found time","Tea Time/Midnight Hour","Clockwork district","#cc6ef7","Turn back a bad moment with a quick cleanse. Pierce a crowd to recover your own health."],
+  ["Mace","Iron chef","chef 9 pan","asbdo","Pan flip/Lid guard/Hot slide/Kitchen rush","Grill Master/Fire Grill","Kitchen quarter","#f7826e","Hold the line at the kitchen door. Slow the crowd with a sweep and let your shield burst in the middle."],
+  ["Mila","Watchmaker","knot 157 clock","zspro","Tick mark/Reverse time/Setback/Quarter hour","Pool Timer/Tourbillon","Clockwork district","#6ef7c3","Set two pulls a beat apart. Slow rivals between them and stun everyone gathered around you."],
+  ["Chai","Tea astrologer","braid 18 cup","srswz","Tea leaf/Tea stain/Tea ring/Cup reading","Boba Bar/Spiced Chai","Kitchen quarter","#f7976e","Read the leaves beneath a retreating rival. Mark them, snare them and aim the last blast ahead."],
+  ["Lua","Watercolorist","braid 206 brush","zrrlb","Blue blot/Wet edge/Brush glide/Wash away","Azure Cabana/Water Portrait","River city","#6ebcf7","Trace a bright mark across the water. Hold a group still and send a beam through the colour."],
+  ["Pike","Heron ranger","bird 190 feather","pedlj","Spear bill/Wing shield/Long stride/Shallows strike","Poolside Bird/Heron Tower","River city","#6ee0f7","Leap low over the reeds. Fire through several Pilots to shorten the wait for another landing."],
+  ["Tora","Koi keeper","koi 18 fish","aebvt","Fan tail/Scale coat/Flash turn/Golden school","Koi Pond/Golden Fish","River city","#f7976e","Glide across a wall before your shield bursts. Strike close and sweep to recover your vault sooner."],
+  ["Amos","River mail carrier","cap 43 letter","swpvz","Postage/Return mail/Courier step/Air delivery","Hotel Post/Sealed Bid","River city","#f7d06e","Gather a crowd at the river crossing. A direct hit on a Pilot brings your next pull closer."],
+  ["Vida","Glassblower","waves 174 vase","strjb","Glass bead/Hot glass/Bubble hop/Clear line","Glass Pool/Crystal Vase","River city","#6ef7ea","Leave a long stretch of air between you and the target. Fire at range and jump to finish the chase."],
+  ["Umber","Bridge troll","golem 122 stone","psmjo","River rock/Toll booth/Stone hop/Bridge fall","Stone Bath/Marble Hall","River city","#6ef772","Hold the bridge for allies behind you. Slow a rush, leap to interrupt and share a heal."],
+  ["Nila","Lotus priestess","lotus 325 flower","pwhlh","Lotus seed/Sacred bloom/Slow current/River hymn","Lotus Spa/Silk Lily","River city","#f76ebe","Set a healing pool before you jump. Fire through the slowed crowd to prepare another pool."],
+  ["Flint","Basalt breaker","golem 12 stone","ambdf","Basalt fist/Black mantle/Lava slide/Fault line","Lava Rock/Black Diamond","Volcanic isles","#f7896e","Slide across the fault line. Save your heavy sweep until the front rank is wounded."],
+  ["Marta","Lock keeper","bun 235 key","pmpdo","Gate pin/Canal pull/Lock step/Full reservoir","Locks Tour/Canal Queen","River city","#6e79f7","Open the lock to draw a group inward. Slide into their path and pierce the wounded line."],
+  ["Saffron","Ember witch","witch 37 flame","psrlt","Spark trail/Coal circle/Smoke jump/Flame tongue","Golden Sunscreen/Fire Act","Volcanic isles","#f7c36e","Light a trail with your slowing shot. Leap past a rooted group and channel back across them."],
+  ["Noor","Sugar sculptor","crown 339 candy","pfssb","Candy spear/Hard crack/Caramel/Glass sugar","Candy Stripe/Rose Sugar","Kitchen quarter","#f76e9e","Spin a web of sugar with either slow. A piercing shot binds every slowed Pilot in its path."],
+  ["Clove","Spice grinder","rat 32 pestle","aebvj","Clove cut/Cinnamon/Quick grind/Star anise","Spice Rack/Cinnamon Suit","Kitchen quarter","#f7b76e","Crack the line with a leap. Sweep nearby Pilots to vault again sooner, then land an empowered hit."],
+  ["Zest","Citrus runner","fin 48 citrus","pmdlx","Lemon peel/Zing/Lime spring/Bitter finish","Lemonade/Highball","Kitchen quarter","#f7dc6e","Race between targets under a haste shield. Both your piercing shot and your last beam reward a late hit."],
+  ["Pippa","Popcorn seller","twin 15 jar","sealz","Kernel pop/Hot butter/Pop hop/Corn shower","Snack Bar/Box Office","Kitchen quarter","#f7906e","Set two bursts to pop in sequence. Slow a group on landing and strike a Pilot to jump again sooner."],
+  ["Benoit","Pastry chef","chef 190 cake","strvt","Sugar shard/Frosting/Quick fold/Croquembouche","Cake Cart/Palace Pastry","Kitchen quarter","#6ee0f7","Give the first shot room to rise. Root a target, vault back and fire from the edge of the lane."],
+  ["Wes","Breakfast cook","bear 24 pan","awmjf","Skillet/First meal/Stack jump/Breakfast rush","Pool Brunch/All Night Diner","Kitchen quarter","#f7a56e","Serve a heal before you jump. Sweep through Pilots to make the next one ready sooner."],
+  ["Berry","Sorbet maker","curls 322 fruit","swhsa","Berry burst/Cold scoop/Sorbet spill/Double scoop","Sorbet Cart/Frozen Rose","Kitchen quarter","#f76ec5","Chill the approach, then place a heal on the retreat. A direct hit brings the next heal closer."],
+  ["Osric","Hanging gardener","tree 156 vine","ahbjf","Liana/Leaf armor/Canopy vault/Jungle crush","Roof Garden/Verdant Gate","Sky garden","#6ef7c0","Drop into a crowd from the hanging gardens. Each Pilot within your sweep restores health."],
+  ["Olive","Orchard baker","bun 62 bread","pepjo","Flour wave/Dough pull/Butter leap/Oven door","Bakery Tray/Golden Crust","Kitchen quarter","#f3f76e","Gather the whole batch with a pull. Jump to stun and fire through them to shorten your next jump."],
+  ["Wisteria","Flower oracle","flower 274 petal","zssrb","Petal drift/Purple haze/Garland/Flowering path","Lavender Spa/Violet Garden","Sky garden","#bc6ef7","Draw enemies back into a bed of flowers. Chain the two slows before firing the beam."],
+  ["Vulcan","Ash poet","sweep 255 smoke","zeswb","Ash mark/Ember net/Smolder/Cinder verse","Ash Grey/Smoke Screen","Volcanic isles","#906ef7","Write a slow line in ash. Bind the group, then land Ash mark to bring back your snare sooner."],
+  ["Kiko","Hummingbird","bird 172 wing","swdlj","Needle beak/Wing beat/Short flight/Nectar dive","Hummingbird/Green Streak","Sky garden","#6ef7e5","Dart across cover and slow the landing. A clean shot buys time on your next haste shield."],
+  ["Nell","Praying mantis","mantis 114 claw","ambvx","Scissor cut/Leaf disguise/Side lunge/Green flash","Leaf Slide/Green Glove","Sky garden","#7bf76e","Wait just beyond reach. Vault from cover and sweep a wounded group before sending a beam through it."],
+  ["Pepin","Smoke signaler","goggle 43 flare","pralz","Hot flare/Smoke bomb/Fuse hop/Ash cloud","Signal Flags/Gold Spark","Volcanic isles","#f7d06e","Mark a Pilot with smoke. Place the delayed stun along their escape route and leap to slow them."],
+  ["Soren","Obsidian carver","mask 265 shard","ptslb","Black glass/Sharp dust/Wall skim/Obsidian line","Black Sand/Onyx Room","Volcanic isles","#a76ef7","Sight along the edge of the stone. Fire from afar, then land a slowing jump across their path."],
+  ["Linus","Cloud farmer","wool 208 water","phmdo","Raindrop/Cloud cover/Low rush/Thunder roll","Rain Shower/Cloud Nine","Sky garden","#6eb7f7","Keep the cloud bank between your allies and the chase. Pierce enemy Pilots to recover health."],
+  ["Cleo","Moth lantern","moth 297 lantern","pehsa","Moon dust/Lantern glow/Velvet dust/Lantern field","Moon Bath/Luna Moth","Sky garden","#f06ef7","Guide allies back into your light. Slow a pursuit, then fire through Pilots for a quicker second slow."],
+  ["Hugo","Relic hunter","hat 26 relic","abbdx","Clay hammer/Bronze shield/Dig site/Ruins fall","Museum Tour/Gold Relic","Museum","#f7a96e","Carry a shield into the ruins. Swing while it holds and use your last strike on wounded targets."],
+  ["Bina","Beetle rider","beetle 213 shell","pwplj","Horn charge/Chitin net/Wing jump/Great beetle","Beetle Float/Blue Scarab","Sky garden","#6eacf7","Pull the group into a tight curve. Pierce several Pilots to draw them together again sooner."],
+  ["Nori","Fossil reader","bun 170 fossil","zwrwb","Shell imprint/Stone circle/Buried vines/Ancient sea","Tide Exhibit/Fossil Gold","Museum","#6ef7e0","Uncover a trail with two snares. Land Shell imprint on a trapped group to prepare Stone circle sooner."],
+  ["Raul","Wind chime keeper","knot 184 bell","pervt","Wind bead/Wire cage/Air step/Ten chimes","Wind Bells/Jade Chimes","Sky garden","#6eeef7","Catch a runner in a snare and vault away. A shot through Pilots gives you a quicker return."],
+  ["Rumi","Artifact thief","hood 275 jewel","aedlx","Hidden blade/Decoy cloak/Window vault/Stolen jewel","Rooftop Dip/The Heist","Museum","#be6ef7","Leave a slow trail after a leap. Sweep across your pursuers and finish the wounded with a beam."],
+  ["Giza","Tomb runner","cat 37 scarab","smbjj","Cobra tooth/Gold wrap/Sand vault/Sealed chamber","Sphinx Terrace/Cat’s Eye","Museum","#f7c36e","Bound over the first ledge and stun on landing. Hold the longer jump for anyone who gets away."],
+  ["Pollen","Bee scout","bee 44 honey","ptrjz","Pollen dart/Honey trap/Wing flick/Hive drop","Honey Spa/Queen Bee","Sky garden","#f7d36e","Follow a distant target. Pin them in a circle, shoot from afar and use the landing to keep them there."],
+  ["Yves","Dragonfly","fin 197 wing","sxsvt","Wing needle/Still pond/Bank left/Skimmer","Lagoon Cruise/Turquoise Wings","Sky garden","#6ed0f7","Hover outside the skirmish. Slow a target before your shot and vault away from the counterattack."],
+  ["Petra","Gallery guard","helm 29 key","pemdj","Brass key/Safety cord/Blockade/Night watch","Guest Security/Private Gallery","Museum","#f7b06e","Guard the gallery with two landings. Slide to stop a rush and pierce the line to recover the slide sooner."],
+  ["Dove","Textile restorer","dove 218 spool","shhwh","Cotton thread/Silver lining/Knotted silk/Tapestry","Cotton Robe/White Satin","Museum","#6ea0f7","Stitch a snare across the path. Heal nearby allies and recover your own health with a direct hit."],
+  ["Ronan","Starboard chief","walrus 190 anchor","awbdf","Anchor bite/Ship bell/Deck rush/Heavy swell","Sail Club/Admiral","Open sea","#6ee0f7","Secure the deck behind a shield. Sweep the boarding party and get the next shield back sooner."],
+  ["Anka","Marble sentinel","statue 44 column","aspjo","Marble palm/Column pull/Heavy step/Pantheon","Pool Statue/Marble Crown","Museum","#f7d36e","Pull a group off the stairs and jump into its centre. Time your next stun as the first one ends."],
+  ["Marlis","Siren composer","waves 197 note","sfrst","Siren note/Sea rope/Tide pool/Siren song","Pool Choir/Blue Cabaret","Open sea","#6ed0f7","Strike a low chord to slow a group. Your next shot roots a slowed Pilot for the refrain."],
+  ["Felix","Frame maker","curls 39 frame","prslz","Gold corner/Frame drag/Canvas roll/Gallery wall","Picture Pool/Gold Frame","Museum","#f7c76e","Mark the edge of the frame. Leap across the group to slow them before the final blast falls."],
+  ["Zeph","Sail cutter","hawk 165 wing","pmdvj","Wind slash/Sail cloth/Rig leap/Deck landing","Sail Race/Teal Tails","Open sea","#6ef7d5","Catch a gust with your haste shield. Vault to strike, then pierce a line of wounded targets."],
+  ["Ari","Squid scout","squid 284 ink","asblt","Tentacle/Ink shell/Jet jump/Ink stream","Bubble Dive/Purple Ink","Open sea","#d36ef7","Sweep a slow arc across the deck. Leap to spread the slow and channel a short beam at close range."],
+  ["Bindi","Coin curator","braid 45 coin","stpvz","Copper coin/Loose change/Quick count/Coin shower","Pool Tokens/Jackpot","Museum","#f7d56e","Gather scattered targets with a pull. Back away for a longer shot and aim the last blast at their feet."],
+  ["Lawson","Lens archivist","cap 169 scope","pxsvt","Focal shot/Lens flare/Negative/Long exposure","Tour Photos/Flash Bulb","Museum","#6ef7de","Focus the lens on slowed targets. Pierce their formation and vault to a clear angle for the beam."],
+  ["Shelby","Hermit crab","crab 19 shell","asmjf","Pincer sweep/Spare shell/Sand hop/Shell shock","Beach Walk/Red Claw","Open sea","#f7996e","Carry shelter into the fight. Heal the crew before you jump and face the next wave with a stun."],
+  ["Thalia","Coral gardener","coral 328 seed","pwhsa","Polyp seed/Coral nursery/Reef trap/Coral sea","Coral Pool/Sea Jewel","Open sea","#f76eb7","Grow a healing reef beneath the team. Each Pilot pierced brings the next patch closer."]
+ ];
+ const tuning={
+ "della": {
+  "reach": 8,
+  "attack": 2
+ },
+ "inga": {
+  "hp": 13,
+  "attack": 2
+ },
+ "bjorn": {
+  "hp": 11,
+  "reach": 6
+ },
+ "koa": {
+  "reach": -5
+ },
+ "enid": {
+  "hp": -13,
+  "attack": -1
+ },
+ "mila": {
+  "hp": -13,
+  "attack": -1
+ },
+ "marlis": {
+  "hp": 12
+ },
+ "chai": {
+  "attack": 1,
+  "reach": 5
+ },
+ "niles": {
+  "hp": 17,
+  "reach": 8,
+  "attack": 2,
+  "speed": 1
+ },
+ "tao": {
+  "reach": -7,
+  "attack": -1
+ },
+ "vale": {
+  "hp": -9
+ },
+ "rin": {
+  "attack": 3,
+  "hp": 11,
+  "reach": 9
+ },
+ "corvin": {
+  "hp": 16,
+  "rate": 0.008
+ },
+ "orin": {
+  "attack": -2
+ },
+ "clove": {
+  "attack": -1,
+  "hp": -9
+ },
+ "kody": {
+  "hp": -10,
+  "attack": -1
+ },
+ "glen": {
+  "reach": 6,
+  "attack": 2
+ },
+ "koji": {
+  "attack": 2
+ },
+ "pepin": {
+  "reach": -5,
+  "attack": -1
+ },
+ "wren": {
+  "reach": -6
+ },
+ "bindi": {
+  "reach": -6,
+  "hp": -8
+ },
+ "petra": {
+  "hp": 13,
+  "attack": 2
+ },
+ "balto": {
+  "hp": 14
+ },
+ "wes": {
+  "reach": 6
+ },
+ "mara": {
+  "hp": -8,
+  "attack": -1
+ },
+ "berry": {
+  "attack": -1
+ },
+ "nerio": {
+  "reach": 10,
+  "attack": 2
+ },
+ "romi": {
+  "hp": 28,
+  "attack": 4,
+  "reach": 11,
+  "rate": 0.021
+ },
+ "yves": {
+  "rate": 0.016,
+  "reach": 6,
+  "attack": 3
+ },
+ "sable": {
+  "reach": 9,
+  "attack": 2,
+  "hp": 10
+ },
+ "ash": {
+  "reach": -8,
+  "speed": -2,
+  "rate": -0.013
+ },
+ "pike": {
+  "hp": -17,
+  "attack": -2,
+  "speed": -1
+ },
+ "zest": {
+  "hp": -9,
+  "attack": -1,
+  "rate": -0.011
+ },
+ "thalia": {
+  "reach": -6,
+  "attack": -1,
+  "hp": -9
+ }
+};
+ for(const [idx,[name,title,design,kit,moves,outfits,district,light,tip]] of cast.entries()){
+   const id=name.toLowerCase(),col=idx%10,row=Math.floor(idx/10);
+   const base=m[["arlo","nera","lyra","elio","kest","zuri","coda","wynn","paz","tess"][col]];
+   const {slot,family}=base,style=["bruiser","guard","mage","mage","diver","diver","marks","marks","guard","support"][col];
+   const [head,hue,prop]=design.split(" "),[pool,city]=outfits.split("/");
+   const [q,mod,wk,ek,rk]=kit,[Q,W,E,R]=moves.split("/");
+   const mage=slot==="mid",bot=slot==="carry",roam=slot==="jungle",aid=col===9,bulwark=col===8;
+   const long=mage||bot||aid,physical=col===0||bot||roam,hit=physical?d:u;
+   const short=q==="a",single=q==="s",ground=q==="z";
+   const stride=(row*7+col*2)%9-4,focus=(row*3+col)%7-3,pace=(row*8+2*col)%5-2;
+   const b=base.base, reach=3*stride, tough=focus*6-2*reach;
+   const tune=tuning[id]||{};
+   const stats=[base.radius,b.hp+tough+(tune.hp||0),b.mana+pace*7,b.attack+pace+(tune.attack||0),b.armour-focus,b.resist+focus,
+     +(b.attackSpeed-pace*.013+(tune.rate||0)).toFixed(3),b.range+reach+(tune.reach||0),b.speed-pace+(tune.speed||0)];
+   // Single-hit mages give up lane pressure to stop a bolt on the first unit.
+   // Piercing shots in the Gardens can hit an entire camp from safety.
+   const crossfire=mage&&single, trail=roam&&q==="p";
+   const boost=crossfire?21:single?16:short?7:ground?9:trail?-6:0;
+   const span=short?0:(long?823:trail?628:roam?669:525)+stride*16-(ground?90:0);
+   const qD=hit((aid||bulwark?65:roam?81:77)+boost+focus, (aid||bulwark?31:36)+(crossfire?9:single?6:trail?-3:0),physical?(single?.97:trail?.78:.85):(single?.62:.53));
+   const [bonus,hint]={
+     s:[slow(.32,1.65),"Slow targets by 32% for 1.65s."],
+     r:[{reveal:3,...slow(.2,1.2)},"Reveal Pilots for 3s and slow targets by 20% for 1.2s."],
+     e:[{refund:"E",seconds:2},"Each Pilot hit takes 2s off "+E+"."],
+     w:[{refund:"W",seconds:2.5},"Each Pilot hit takes 2.5s off "+W+"."],
+     x:[{slowBonus:.29},"Deal 29% more damage to slowed targets."],
+     b:[{guardBonus:.32},"Deal 32% more damage while shielded."],
+     m:[{missing:.35},"Deal up to 35% more damage as targets lose health."],
+     f:[{freeze:.72},"Root slowed Pilots for 0.72s."],
+     t:[{travel:.32},"Gain up to 32% damage over 800 units."],
+     h:[{siphon:true},"Restore 17 health plus 2 per level for each Pilot hit."]
+   }[mod];
+   const first=short?circle(120+stride*4,153+focus*4,qD):ground?zone(span,128+4*pace,.32+.02*pace,qD):bolt(span,65+focus*3,(single?1580:1490)+45*focus,qD,!single);
+   // A stopped bolt needs some wave clear in the Crossing. Splash never
+   // applies the special hit perk, and cannot affect Pilots or structures.
+   if(single&&(mage||bot))first.splash=mage?.73:.26;
+   const quick=c("Q",Q,39+focus,+( (roam?5.2:bulwark?6.6:5.9)+focus*.15).toFixed(2),.2+.02*focus,.17,
+     ({a:"Sweep the ground ahead. ",s:"Strike the first enemy. ",p:"Pierce a line of enemies. ",z:"Detonate a circle after a delay. "})[q]+hint+(first.splash?" Nearby minions take "+Math.round(100*first.splash)+"% damage.":""),{...first,...bonus});
+   const ward=wk==="m",snap="bdm".includes(wk);
+   const field=zone(long?703+12*stride:501,147+focus*4,wk==="a"?.57:wk==="s"?.33:.46,
+       aid?u(107+2*focus,40,.5):u(bot?60:68,32,.46),
+       {p:{draw:.36,...slow(.28,1.7)},s:slow(.38,2.1),a:{stun:.56},r:{root:1.04},h:{heal:true,linger:.65}}[wk]);
+   const block=shield(ward?58:72,ward?25:30,ward?.06:roam?.045:.07,2.4,
+     {b:{burst:{radius:173+focus*4,damage:u(54,26,.27)}},d:{haste:.3},m:{mend:l(73,27),reach:255}}[wk]);
+   const middle=c("W",W,ward||aid?65:roam?47:55,(ward?13.5:snap?12:11.5)+focus*.2,snap?0:.24,snap?0:.18,
+     {b:"Shield for 2.4s. Burst outwards when the shield ends.",d:"Raise a shield for 2.4s and move 30% faster while protected.",
+      m:"Shield for 2.4s and heal allies close by. You receive 80% of the heal.",p:"Draw enemies towards the centre and slow them by 28% for 1.7s.",
+      s:"Slow enemies in a circle by 38% for 2.1s.",a:"Stun enemies in a circle for 0.56s after a delay.",
+      r:"Root Pilots in a circle for 1.04s after a delay.",h:"Heal friendly Pilots in a circle. You receive 80% of the heal."}[wk],snap?block:field,snap?instant:{});
+   const leap="jldv".includes(ek),flat=ek==="d",empower=ek==="v",landing=ek==="l";
+   const meters=(roam?371:long?275:324)+stride*8;
+   const jump=vault(meters,(empower?.26:.34)+pace*.018,flat?4:empower?16:25+focus*2,flat?0:Math.floor(meters*.35),
+     hit(roam?62:54,27,physical?.56:.43),empower?0:(landing?148:120)+3*focus,landing?0:flat?.58:.43);
+   const shift=c("E",E,roam?45:leap?49:58,(roam?10.8:long?13:11.8)+stride*.25,leap?0:.24,leap?0:.18,
+      {j:"Jump a wall and stun nearby enemies for 0.43s on landing.",l:"Leap over terrain and slow nearby enemies by 37% for 2s.",
+       d:"Slide forward and stun enemies at your destination for 0.58s.",v:"Vault over a ledge. Your next attack within 4s hits harder.",
+       r:"Pull enemies halfway to the centre of a delayed blast.",w:"Root Pilots in a circle for 1s after a delay.",s:"Slow enemies in a circle by 35% for 2s."}[ek],
+       leap?(landing?{...jump,...slow(.37,2)}:jump):zone(670+stride*15,146+pace*6,.44,u(62,30,.44),{w:{root:1},s:slow(.35,2),r:{draw:.5}}[ek]));
+   const nova=bulwark?178:roam?225:223,ult=hit(nova+4*focus,bulwark?106:130,physical?1.09:.86);
+   const line=hit((long?251:223)+4*focus, long?144:125,physical?1.16:.96);
+   const final={
+     j:[0,0,"Leap into a group and stun for 0.88s.",vault(482+stride*9,.41,42,184,ult,184,.88),{}],
+     o:[.55,.28,"Brace, then stun enemies within reach for 1.15s.",circle(0,249+stride*5,ult,1.15),brace],
+     f:[.54,.3,"Brace and stun enemies in front of you for 0.94s.",circle(145,220+stride*4,ult,.94),brace],
+     b:[long?.7:.4,0,"Fire a single powerful shot through a line of enemies.",beam((bot?1560:1075)+25*stride,152+7*focus,.25,1,line),lock],
+     t:[long?.48:.31,0,"Channel "+(4+pace)+" pulses through a wide path.",beam((bot?1360:mage?1060:460)+stride*16,185+4*focus,.66+pace*.08,4+pace,line),lock],
+     z:[.42,.22,"Drop a delayed blast and stun enemies for 0.74s.",zone(894+stride*18,226+focus*6,.59,line,{stun:.74}),lock],
+     x:[.33,0,"Pierce a short line. Deal up to 43% more damage as enemies lose health.",{...beam(547+stride*13,153,.28,1,ult),missing:.43},lock],
+     h:[.62,.3,"Heal nearby allies and cleanse roots and slows.",{...circle(0,469+stride*8,u(209,110,.73)),heal:true},lock],
+     a:[.32,.25,"Quickly cleanse roots and slows and heal allies in a tight circle.",{...circle(0,354+stride*7,u(240,120,.77)),heal:true},lock]
+   }[rk];
+   const finisher=c("R",R,aid?108:roam?85:97,(aid?96:roam?72:82)+2*focus,...final);
+   add(id,slot,family,light,title,tip,stats,[quick,middle,shift,finisher]);
+   m[id].atlas={idx,head,hue:+hue,prop,pool,city,district,style,kit};
+ }
+
+
 }
 
 
