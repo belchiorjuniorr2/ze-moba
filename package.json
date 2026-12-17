@@ -1,0 +1,13 @@
+{
+  "name": "ze-moba",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ze Moba: batalhas 5v5 no navegador, em português. Baseado em Starglade Astra por kevintngo.",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "dev": "npx --yes serve ."
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
